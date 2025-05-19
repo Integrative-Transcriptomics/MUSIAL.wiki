@@ -49,7 +49,7 @@ The individual properties of the configuration file are described briefly below,
 
 ## Data Inputs and Behavior
 
-### **VCF Input (`vcfInput`)**:
+### **VCF Input (`vcfInput`)**
   - Supports directories or VCF files. All VCF files contained in the specified directories are parsed.
   - Both single- and multi-sample (cohort) VCFs are supported.
     - If a variant call for a sample is present in several files, the read depths are totaled.
@@ -59,11 +59,11 @@ The individual properties of the configuration file are described briefly below,
   - **Each alternative genotype must have an `AD` info property. Each homozygous reference must have a `DP` info property.**
   - Irrespective of the ploidy in the VCF files, only the most common alternative is retained as a variant.
 
-### **Metadata (`vcfMeta`)**:
+### **Metadata (`vcfMeta`)**
   - Entries in the first column are matched against sample names in the VCF genotype fields.
   - Remaining columns can be arbitrary annotations and are stored as sample attributes.
 
-### **Reference and Annotation**:
+### **Reference and Annotation**
   - GFF3 must comply with the [GFF3 specification](https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md) and contain correct parent-child hierarchy.
   - An index of the FASTA reference is created in memory.
   - GFF3 must not contain embedded FASTA sequence data.
