@@ -37,15 +37,16 @@ The individual properties of the configuration file are described briefly below,
 | `features` | Path to a `.tsv`/`.csv` file describing which GFF3 features to extract. |
 | `excludedPositions` | BED/TSV/CSV file listing positions to exclude. |
 | `excludedVariants` | TSV/CSV file listing variant calls to exclude. |
-| `vcfInput` | List of VCF files or directories containing VCFs. |
+| `vcfInput`* | List of VCF files or directories containing VCFs. |
 | `vcfMeta` | CSV/TSV file with sample metadata. The first column must match genotypes/sample names in VCF. |
-| `output` | Output path for the MUSIAL storage file. Defaults to `musial_storage_<date>.json.gz`, if a directory is provided. |
+| `output`* | Output path for the MUSIAL storage file. Defaults to `musial_storage_<date>.json.gz`, if a directory is provided. |
 | `minimalCoverage` | Minimum total read depth for accepting a variant (default: 3). |
 | `minimalFrequency` | Minimum fraction of variant-supporting reads at a position (default: 0.65). |
-| `storeFiltered` | If true, filtered variants are retained with ambiguous content (`N`). |
-| `skipSnpEff` | If true, skips variant effect prediction using SnpEff. |
-| `skipProteoformInference` | If true, skips proteoform inference. |
----
+| `storeFiltered` | If true, filtered variants are retained with ambiguous content N (default: false). |
+| `skipSnpEff` | If true, skips variant effect prediction using SnpEff (default: false). |
+| `skipProteoformInference` | If true, skips proteoform inference (default: false). |
+
+<sup>* Required</sup>
 
 ## Data Inputs and Behavior
 
@@ -101,3 +102,15 @@ ID	gene-0455
 
 - A **Gzip-compressed JSON** file (`.json.gz`) is created at the `output` location.
 - Contains harmonized and filtered variant calls, annotations, and metadata.
+
+## Processing Details
+
+### How MUSIAL Parses and Processes Features
+
+**Matching and Unique Identification**: MUSIAL extracts features from the 9th column of a GFF3 annotation file using attribute key-value matching (e.g., Name). After matching, MUSIAL assigns a unique identifier (UID) to each feature using the Parent, ID, locus_tag attributes, or location (_CONTIG:START..END_), prioritizing in that order. This UID is used to consolidate multiple entries and ensure a consistent reference across child/parent relationships.
+
+**Hierarchy Construction**: MUSIAL reconstructs a Sequence Ontology (SO)-compliant hierarchy from the parsed features. Each feature's type is validated against supported ontology levels, currently comprising: region; gene, pseudogene; mRNA, tRNA, rRNA, tmRNA, ncRNA, SRP_RNA, RNase_P_RNA; CDS, exon. Parent–child relationships (e.g., gene → mRNA → CDS) are restored or inferred based on Parent attributes or logical inference rules, e.g., the gene of a CDS must include the position interval of the CDS.
+
+**Feature Correction and Imputation**: Features with incomplete hierarchies are auto-corrected: If only a CDS is matched, MUSIAL will infer a corresponding mRNA and gene feature. Redundant or ambiguous entries (e.g., multiple conflicting mRNA/CDS entries) are cleaned up. Features with unsupported SO types or invalid locations are discarded with warnings.
+
+The final feature set includes cleaned, uniquely identified, SO-validated elements ready for downstream use.
