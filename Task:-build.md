@@ -1,5 +1,3 @@
-# Task: `build`
-
 The `build` task is the initial step in any MUSIAL analysis. It constructs a MUSIAL storage file by aggregating and harmonizing variant calls and generates a compressed JSON file that serves as input for subsequent tasks.
 
 ```bash
@@ -10,7 +8,7 @@ java -jar MUSIAL-v2.4.0.jar build -C <path-to-config.json>
 - `-C, --configuration <arg>`  
   Path to a JSON file specifying the build configuration.
 
-## ⚙️ Configuration File
+## Configuration File
 
 The build configuration is a JSON file validated against the [build schema](https://github.com/Integrative-Transcriptomics/MUSIAL/blob/main/src/main/resources/buildConfigurationSchema.json) and should look somewhat like the following example:
 
@@ -49,7 +47,7 @@ The individual properties of the configuration file are described briefly below,
 | `skipProteoformInference` | If true, skips proteoform inference. |
 ---
 
-## 📁 Data Inputs and Behavior
+## Data Inputs and Behavior
 
 ### **VCF Input (`vcfInput`)**:
   - Supports directories or VCF files. All VCF files contained in the specified directories are parsed.
@@ -81,7 +79,7 @@ The individual properties of the configuration file are described briefly below,
 | `annotation` without `reference` | ❌ Not allowed. |
 | `features` without `annotation` | ❌ Not allowed. |
 
-## 🧬 Feature Selection via GFF3
+## Feature Selection via GFF3
 
 Features are defined using key-value pairs matched against the 9th column of the GFF3 annotation file.
 
@@ -99,7 +97,7 @@ Name	priA
 ID	gene-0455
 ```
 
-## 📦 Output
+## Output
 
 - A **Gzip-compressed JSON** file (`.json.gz`) is created at the `output` location.
 - Contains harmonized and filtered variant calls, annotations, and metadata.
