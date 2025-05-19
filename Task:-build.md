@@ -51,13 +51,13 @@ The individual properties of the configuration file are described briefly below,
 
 ### **VCF Input (`vcfInput`)**
   - Supports directories or VCF files. All VCF files contained in the specified directories are parsed.
+  - All VCF input files should comply with the [VCF v4.5 specification](https://samtools.github.io/hts-specs/VCFv4.5.pdf).
+  - **Each alternative genotype must have an `AD` info property. Each homozygous reference must have a `DP` info property.**
+  - Irrespective of the ploidy in the VCF files, only the most common alternative is retained as a variant.
   - Both single- and multi-sample (cohort) VCFs are supported.
     - If a variant call for a sample is present in several files, the read depths are totaled.
     - Sample names in a VCF file can be supplemented by a suffix `$...`, which merges listed variant calls or totals their read depths.
   - VCF files are temporarily copied into the system’s temporary directory for processing. This can be changed using: `java -Djava.io.tmpdir=/path/to/tmpdir`.
-  - All specified VCF input files should comply with the [VCF v4.5 specification](https://samtools.github.io/hts-specs/VCFv4.5.pdf).
-  - **Each alternative genotype must have an `AD` info property. Each homozygous reference must have a `DP` info property.**
-  - Irrespective of the ploidy in the VCF files, only the most common alternative is retained as a variant.
 
 ### **Metadata (`vcfMeta`)**
   - Entries in the first column are matched against sample names in the VCF genotype fields.
@@ -67,7 +67,7 @@ The individual properties of the configuration file are described briefly below,
   - GFF3 must comply with the [GFF3 specification](https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md) and contain correct parent-child hierarchy.
   - An index of the FASTA reference is created in memory.
   - GFF3 must not contain embedded FASTA sequence data.
-  - FASTA files should not end with a double line break.
+  - FASTA files must not end with a double line break.
   - The following input rules apply:
 
 | Condition | Behavior |
